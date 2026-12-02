@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
+import { Instagram, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
 import { SITE_CONFIG } from '../data/portfolioData';
 
 export default function Contact() {
@@ -93,6 +93,15 @@ export default function Contact() {
               >
                 <MessageSquare size={16} aria-hidden="true" />
                 WhatsApp
+              </a>
+              <a
+                href={SITE_CONFIG.contact.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                <Instagram size={16} aria-hidden="true" />
+                Instagram
               </a>
             </div>
           </div>

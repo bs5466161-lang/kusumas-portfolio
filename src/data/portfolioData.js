@@ -11,9 +11,10 @@ export const SITE_CONFIG = {
   contact: {
     fullName: 'Inukonda Kusuma Priya',
     location: 'Andhra Pradesh, India',
-    phoneDisplay: '+91 8121628846',
-    phoneHref: 'tel:+918121628846',
-    whatsappHref: 'https://wa.me/918121628846',
+    phoneDisplay: '+91 7995253638',
+    phoneHref: 'tel:+917995253638',
+    whatsappHref: 'https://wa.me/917995253638',
+    instagramHref: 'https://www.instagram.com/kusuma.priya_nutrition/?hl=en',
     email: 'priyainukonda789@email.com',
     emailHref: 'mailto:priyainukonda789@email.com',
   },

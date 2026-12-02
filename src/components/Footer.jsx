@@ -1,4 +1,4 @@
-import { ArrowUp, Leaf, Mail, Phone } from 'lucide-react';
+import { ArrowUp, Instagram, Leaf, Mail, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../data/portfolioData';
 
 export default function Footer() {
@@ -52,6 +52,15 @@ export default function Footer() {
               >
                 <Phone size={15} />
                 {SITE_CONFIG.contact.phoneDisplay}
+              </a>
+              <a
+                href={SITE_CONFIG.contact.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              >
+                <Instagram size={15} />
+                Instagram
               </a>
             </div>
           </div>
