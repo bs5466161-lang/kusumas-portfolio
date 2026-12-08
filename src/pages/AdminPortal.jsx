@@ -200,16 +200,48 @@ export default function AdminPortal({ onNavigate }) {
 
   if (!token) {
     return (
-      <div style={{ minHeight: '100vh', backgroundColor: 'var(--cream)', padding: '48px 16px' }}>
-        <div className="card" style={{ maxWidth: '440px', margin: '0 auto' }}>
-          <span className="section-eyebrow">
-            <Lock size={14} /> Private Admin Portal
-          </span>
-          <h2 style={{ margin: '4px 0 16px', color: 'var(--forest)' }}>
-            {authMode === 'login' && 'Admin Sign In'}
-            {authMode === 'forgot' && 'Forgot Password'}
-            {authMode === 'reset' && 'Reset Password'}
-          </h2>
+      <div
+        style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, var(--cream) 0%, var(--sage-light) 100%)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '24px 16px',
+        }}
+      >
+        <div
+          className="card"
+          style={{
+            width: 'min(440px, 100%)',
+            padding: '36px 30px',
+            borderRadius: '24px',
+            boxShadow: 'var(--shadow-card)',
+          }}
+        >
+          <div style={{ textAlign: 'center', marginBottom: '22px' }}>
+            <div
+              className="icon-box"
+              style={{ margin: '0 auto 12px', width: '54px', height: '54px', borderRadius: '16px' }}
+            >
+              <Lock size={24} />
+            </div>
+            <span className="section-eyebrow" style={{ marginBottom: '4px' }}>
+              Private Admin Portal
+            </span>
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '2rem',
+                margin: '0',
+                color: 'var(--forest)',
+              }}
+            >
+              {authMode === 'login' && 'Admin Sign In'}
+              {authMode === 'forgot' && 'Forgot Password'}
+              {authMode === 'reset' && 'Reset Password'}
+            </h2>
+          </div>
 
           <form onSubmit={handleAuthSubmit}>
             {authMode === 'login' && (
@@ -383,9 +415,28 @@ export default function AdminPortal({ onNavigate }) {
               ['Rejected Payments', overview.rejectedCount ?? 0],
               ['Total Verified Amount', `₹${overview.totalVerifiedAmount ?? 0}`],
             ].map(([label, val]) => (
-              <div key={label} className="card">
-                <span style={{ fontSize: '0.86rem', color: 'var(--muted)' }}>{label}</span>
-                <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--forest)' }}>
+              <div
+                key={label}
+                className="card"
+                style={{
+                  borderTop: '4px solid var(--sage)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--muted)' }}>
+                  {label}
+                </span>
+                <div
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '2.35rem',
+                    fontWeight: 700,
+                    color: 'var(--forest)',
+                    marginTop: '6px',
+                  }}
+                >
                   {val}
                 </div>
               </div>
@@ -534,9 +585,27 @@ export default function AdminPortal({ onNavigate }) {
                   <p style={{ margin: '0 0 4px', fontSize: '0.86rem' }}>
                     Scans: <strong>{qr.scan_count}</strong>
                   </p>
-                  <p style={{ margin: 0, fontSize: '0.86rem' }}>
+                  <p style={{ margin: '0 0 6px', fontSize: '0.86rem' }}>
                     Verified: <strong>{qr.verified_transaction_count}/{qr.transaction_limit}</strong>
                   </p>
+                  <div
+                    style={{
+                      height: '7px',
+                      borderRadius: '999px',
+                      backgroundColor: 'var(--cream)',
+                      overflow: 'hidden',
+                      border: '1px solid var(--border)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        height: '100%',
+                        width: `${Math.min(100, (qr.verified_transaction_count / qr.transaction_limit) * 100)}%`,
+                        backgroundColor: qr.status === 'COMPLETED' ? 'var(--peach)' : 'var(--forest)',
+                        transition: 'width 0.35s ease',
+                      }}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
