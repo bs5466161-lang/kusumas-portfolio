@@ -23,7 +23,6 @@ export const SITE_CONFIG = {
 export const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'education', label: 'Education' },
   { id: 'expertise', label: 'Expertise' },
   { id: 'projects', label: 'Projects' },
   { id: 'certifications', label: 'Certifications' },

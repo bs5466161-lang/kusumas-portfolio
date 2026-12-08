@@ -111,7 +111,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
+  padding: 11px 20px;
+  white-space: nowrap;
   border-radius: var(--radius-full);
   font-size: 0.94rem;
   font-weight: 600;
@@ -242,10 +243,11 @@ textarea:focus-visible {
 }
 
 .nav-link {
-  padding: 8px 12px;
+  padding: 7px 10px;
   border-radius: var(--radius-full);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--charcoal);
   transition: background-color var(--transition), color var(--transition);
 }

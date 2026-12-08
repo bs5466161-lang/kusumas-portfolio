@@ -13,6 +13,9 @@ import BmiCalculator from './components/BmiCalculator';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import PublicPaymentPortal from './pages/PublicPaymentPortal';
+import AdminPortal from './pages/AdminPortal';
+import RegistrationPage from './pages/RegistrationPage';
 import {
   CAREER_OBJECTIVE,
   CERTIFICATIONS,
@@ -23,10 +26,24 @@ import {
 } from './data/portfolioData';
 
 export default function App() {
+  const [route, setRoute] = useState(() => window.location.pathname || '/');
   const [activeSection, setActiveSection] = useState('home');
   const [resumeOpen, setResumeOpen] = useState(false);
 
+  const navigate = (path) => {
+    window.history.pushState({}, '', path);
+    setRoute(path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   useEffect(() => {
+    const onPopState = () => setRoute(window.location.pathname || '/');
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (route !== '/') return;
     const sectionIds = NAV_LINKS.map((l) => l.id);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -45,15 +62,26 @@ export default function App() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [route]);
+
+  if (route === '/payment') {
+    return <PublicPaymentPortal onNavigate={navigate} />;
+  }
+
+  if (route === '/registration') {
+    return <RegistrationPage onNavigate={navigate} />;
+  }
+
+  if (route === '/secure-admin') {
+    return <AdminPortal onNavigate={navigate} />;
+  }
 
   return (
     <>
-      <Navbar activeSection={activeSection} />
+      <Navbar activeSection={activeSection} onNavigate={navigate} />
       <main>
         <Hero onOpenResume={() => setResumeOpen(true)} />
         <About />
-        <Education />
         <Expertise />
         <Projects />
         <Certifications />

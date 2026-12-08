@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Leaf, Menu, X } from 'lucide-react';
+import { Leaf, Lock, Menu, X } from 'lucide-react';
 import { NAV_LINKS, SITE_CONFIG } from '../data/portfolioData';
 
-export default function Navbar({ activeSection }) {
+export default function Navbar({ activeSection, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = () => {
@@ -35,9 +35,30 @@ export default function Navbar({ activeSection }) {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="btn btn-secondary nav-cta-desktop"
+            onClick={() => onNavigate && onNavigate('/registration')}
+          >
+            Registration
+          </button>
           <a href="#contact" className="btn btn-primary nav-cta-desktop">
             Let&apos;s Connect
           </a>
+          <button
+            type="button"
+            aria-label="Lock"
+            onClick={() => onNavigate && onNavigate('/secure-admin')}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: 'var(--muted)',
+              padding: '6px',
+              opacity: 0.45,
+            }}
+          >
+            <Lock size={15} />
+          </button>
           <button
             type="button"
             className="hamburger-btn"
@@ -62,6 +83,17 @@ export default function Navbar({ activeSection }) {
               {link.label}
             </a>
           ))}
+          <button
+            type="button"
+            className="btn btn-secondary"
+            style={{ marginTop: '8px' }}
+            onClick={() => {
+              handleNavClick();
+              if (onNavigate) onNavigate('/registration');
+            }}
+          >
+            Registration
+          </button>
           <a
             href="#contact"
             className="btn btn-primary"
